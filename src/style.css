@@ -1,0 +1,159 @@
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0b1026;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #fff;
+}
+#app canvas {
+  display: block;
+}
+.panel {
+  background: rgba(12, 16, 32, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+}
+#ui {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+#ui > * {
+  pointer-events: auto;
+}
+.title {
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.title strong {
+  font-size: 18px;
+  letter-spacing: 0.2px;
+}
+.title span {
+  font-size: 12px;
+  opacity: 0.7;
+}
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  width: fit-content;
+}
+.buttons .sep {
+  width: 1px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.15);
+}
+button {
+  font: inherit;
+  font-size: 14px;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  padding: 8px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+button.active {
+  background: rgba(79, 180, 255, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(79, 180, 255, 0.6);
+}
+button svg {
+  width: 20px;
+  height: 20px;
+}
+#hint {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  padding: 9px 16px;
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0.9;
+}
+#credits {
+  position: fixed;
+  right: 10px;
+  bottom: 8px;
+  font-size: 11px;
+  opacity: 0.65;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+#credits a {
+  color: inherit;
+}
+#loader {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: radial-gradient(ellipse at center, #1b2450 0%, #070b1c 70%);
+  transition: opacity 0.8s;
+  z-index: 10;
+}
+#loader.done {
+  opacity: 0;
+  pointer-events: none;
+}
+#loader .logo {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+#loader .bar {
+  width: 220px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+#loader .fill {
+  width: 40%;
+  height: 100%;
+  background: #4fb4ff;
+  animation: load 1.2s ease-in-out infinite;
+}
+#loader .msg {
+  font-size: 13px;
+  opacity: 0.7;
+}
+@keyframes load {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+@media (max-width: 640px) {
+  .title span {
+    display: none;
+  }
+  #hint {
+    font-size: 11px;
+  }
+}
