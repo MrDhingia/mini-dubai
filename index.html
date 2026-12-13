@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Downtown Dubai</title>
+    <meta name="description" content="A walkable mini Downtown Dubai in your browser, built with three.js." />
+    <script type="module" crossorigin src="./assets/index-DtGAvaO2.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DrMcN07a.css">
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div id="ui">
+      <div class="panel title">
+        <strong>Mini Downtown Dubai</strong>
+        <span>Burj Khalifa · Dubai Fountain · Sheikh Zayed Road</span>
+      </div>
+      <div class="panel buttons">
+        <button id="btn-daynight" title="Switch day / night" aria-label="Switch day / night"></button>
+        <span class="sep"></span>
+        <button data-mode="orbit" class="active" title="Drag to orbit, scroll to zoom">Orbit</button>
+        <button data-mode="walk" title="Walk the streets (WASD)">Walk</button>
+        <button data-mode="fly" title="Fly freely (WASD, Q/E)">Fly</button>
+        <span class="sep"></span>
+        <button id="btn-tour" title="Slowly circle the city">Tour</button>
+      </div>
+    </div>
+    <div id="hint" class="panel"></div>
+    <div id="credits">
+      Map data ©
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors ·
+      Burj Khalifa model by
+      <a href="https://sketchfab.com/khansatsabita" target="_blank" rel="noopener">khansatsabita</a>
+      (<a href="https://sketchfab.com/3d-models/burj-khalifa-7db3c5cdbbbe47e38b69bed21386a296" target="_blank" rel="noopener">source</a>),
+      <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, re-textured
+    </div>
+
+    <div id="loader">
+      <div class="logo">Mini Downtown Dubai</div>
+      <div class="bar"><div class="fill"></div></div>
+      <div class="msg">Building the city…</div>
+    </div>
+
+  </body>
+</html>
