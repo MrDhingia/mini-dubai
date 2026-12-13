@@ -11,7 +11,11 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. `npm run build` writes the static site to `dist/`.
+Open http://localhost:5173. `npm run build` writes the static site to `dist/`. To publish an update to GitHub Pages:
+
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\deploy.ps1
+```
 
 ## Controls
 
