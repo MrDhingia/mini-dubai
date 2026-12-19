@@ -9,6 +9,7 @@ import { project, unproject, tileAt } from './geo.js'
 import { LANDMARKS } from './landmarks.js'
 import { createFX } from './fx.js'
 import { createLegacyShow, K } from './legacy.js'
+import { createSparkle } from './sparkle.js'
 import { U, makeMaterials } from './materials.js'
 import TileWorker from './tileWorker.js?worker'
 
@@ -58,7 +59,7 @@ const MOODS = {
 let mood = 'day'
 const pmrem = new THREE.PMREMGenerator(renderer)
 const envScene = new THREE.Scene(); envScene.add(new THREE.Mesh(new THREE.SphereGeometry(100, 32, 16), M.sky))
-let envRT = null, burjMat = null
+let envRT = null, burjMat = null, sparkle = null, crown = []
 const fx = { night: 0 }
 function setMood(name) {
   mood = name; const m = MOODS[name]
@@ -73,7 +74,7 @@ function setMood(name) {
   renderer.toneMappingExposure = m.exp
   if (envRT) envRT.dispose()
   envRT = pmrem.fromScene(envScene, 0, 0.1, 1000)
-  if (burjMat) { burjMat.envMap = envRT.texture; burjMat.emissiveIntensity = m.night ? 0.22 : 0; burjMat.needsUpdate = true }
+  if (burjMat) { burjMat.envMap = envRT.texture; burjMat.emissiveIntensity = m.night * 0.22; burjMat.needsUpdate = true }
   shows.night = m.night
   bloom.strength = 0.3 + m.night * 0.3
   document.querySelectorAll('[data-mood]').forEach(b => b.classList.toggle('on', b.dataset.mood === name))
@@ -97,10 +98,25 @@ new GLTFLoader().load(BASE + 'models/burj_khalifa.glb', g => {
   o.position.set(-ax, -minY, -az)
   for (let i = 0; i < pos.length; i += 3) { pos[i] -= ax; pos[i + 1] -= minY; pos[i + 2] -= az }
   legacy.fitBurj(pos)
-  burjMat = new THREE.MeshStandardMaterial({ color: 0xc9d3dc, metalness: 0.85, roughness: 0.2, emissive: 0x4a5f8f, emissiveIntensity: U.uNight.value ? 0.22 : 0 })
+  // the showstopper: mirror-polished, faceted, with a rainbow sheen like a cut gem
+  burjMat = new THREE.MeshPhysicalMaterial({
+    color: 0xa9bdd4, metalness: 0.8, roughness: 0.1, flatShading: true,
+    clearcoat: 1, clearcoatRoughness: 0.02,
+    iridescence: 0.85, iridescenceIOR: 1.7, iridescenceThicknessRange: [220, 820],
+    envMapIntensity: 1.35, emissive: 0xdde6ff, emissiveIntensity: U.uNight.value * 0.22,
+  })
   if (envRT) burjMat.envMap = envRT.texture
   o.traverse(m => { if (m.isMesh) m.material = burjMat })
-  scene.add(o); burjReady = true; checkReady()
+  scene.add(o)
+  sparkle = createSparkle(o, isTouch ? 7000 : 14000, U); scene.add(sparkle.points)
+  // glowing crown near the top of the tower
+  const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64)
+    r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(225,235,255,.55)'); r.addColorStop(1, 'rgba(180,200,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c) })()
+  crown = [[720, 80, 0.35], [795, 46, 0.7]].map(([y, size, k]) => {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xe6eeff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 }))
+    sp.position.set(0, y, 0); sp.scale.set(size, size * 2.2, 1); sp.userData.k = k; scene.add(sp); return sp
+  })
+  burjReady = true; checkReady()
 }, undefined, e => { console.warn('Burj model failed', e); burjReady = true; checkReady() })
 
 /* ---------------- OpenFreeMap tiles (Downtown only) ---------------- */
@@ -385,6 +401,8 @@ renderer.setAnimationLoop(() => {
   }
   shows.update(dt)
   legacy.update(U.uTime.value, U.uNight.value)
+  if (sparkle) sparkle.update()
+  crown.forEach(sp => { sp.material.opacity = sp.userData.k * U.uNight.value * (0.85 + 0.15 * Math.sin(U.uTime.value * 1.3)) })
   if ($('intro').classList.contains('out')) {
     updateLabels()
     if (frameN % 15 === 0) updateCoords()
