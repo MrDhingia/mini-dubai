@@ -1,4 +1,2 @@
-// base './' makes the built site work from any sub-folder, e.g. https://<user>.github.io/mini-dubai/
-export default {
-  base: './',
-}
+import { defineConfig } from 'vite'
+export default defineConfig({ base: './', build: { chunkSizeWarningLimit: 2000 } })

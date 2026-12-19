@@ -1,8 +1,14 @@
-# Mini Downtown Dubai
+# Downtown Dubai 3D
 
-A walkable 3D Downtown Dubai in the browser, built with [three.js](https://threejs.org).
-Real building footprints, heights, roads, Burj Khalifa Lake and the Dubai Canal from OpenStreetMap,
-at about 1:3 scale around a model of the Burj Khalifa, with day/night, traffic and flying cars.
+Fly around Downtown Dubai in your browser: the Burj Khalifa, the Dubai Fountain, Dubai Mall, Dubai Opera and the towers around them, with day, golden-hour and night moods, a fountain show, fireworks and a blue laser show.
+
+Live: https://mrdhingia.github.io/mini-dubai/
+
+## How it works
+
+- **City:** built live in three.js from open map data ([OpenFreeMap](https://openfreemap.org) vector tiles, © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, © [OpenMapTiles](https://www.openmaptiles.org/)). No API keys and no usage limits. Only about 1.5 km around the Burj Khalifa is shown.
+- **Burj Khalifa model:** by khansatsabita on Sketchfab, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Look:** custom shaders for glass towers, lit windows at night, water, roads and sky.
 
 ## Run locally
 
@@ -11,28 +17,4 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. `npm run build` writes the static site to `dist/`. To publish an update to GitHub Pages:
-
-```
-powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\deploy.ps1
-```
-
-## Controls
-
-- **Orbit**: drag to look around, right-drag to pan, scroll to zoom
-- **Walk** / **Fly**: WASD to move, Shift to go faster, Q/E down/up when flying
-- **N** or the Day/Night button switches the lighting; **Tour** circles the city
-
-## Map data
-
-`tools/osm-downtown.json` is an OpenStreetMap extract of the area. `node tools/build-map.cjs`
-turns it into the compact layout the site loads (`src/data/downtown.json`).
-
-## Credits
-
-- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the
-  Open Database License (ODbL).
-- Burj Khalifa model by [khansatsabita](https://sketchfab.com/khansatsabita)
-  ([source](https://sketchfab.com/3d-models/burj-khalifa-7db3c5cdbbbe47e38b69bed21386a296)),
-  licensed [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/); re-textured and scaled for this project.
-- All other textures are generated in code.
+`npm run build` writes the site to `dist/`, which is published on the `gh-pages` branch.

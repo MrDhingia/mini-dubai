@@ -1,46 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mini Downtown Dubai</title>
-    <meta name="description" content="A walkable mini Downtown Dubai in your browser, built with three.js." />
-    <link rel="stylesheet" href="./src/style.css" />
-  </head>
-  <body>
-    <div id="app"></div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Downtown Dubai · 3D City</title>
+<meta name="description" content="Fly around a 3D Downtown Dubai built from open map data, in your browser: Burj Khalifa, Dubai Fountain, Dubai Mall, Museum of the Future and more, with fountain shows, fireworks and a cinematic tour.">
+<meta name="theme-color" content="#07070c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<div id="app"></div>
 
-    <div id="ui">
-      <div class="panel title">
-        <strong>Mini Downtown Dubai</strong>
-        <span>Burj Khalifa · Dubai Fountain · Sheikh Zayed Road</span>
-      </div>
-      <div class="panel buttons">
-        <button id="btn-daynight" title="Switch day / night" aria-label="Switch day / night"></button>
-        <span class="sep"></span>
-        <button data-mode="orbit" class="active" title="Drag to orbit, scroll to zoom">Orbit</button>
-        <button data-mode="walk" title="Walk the streets (WASD)">Walk</button>
-        <button data-mode="fly" title="Fly freely (WASD, Q/E)">Fly</button>
-        <span class="sep"></span>
-        <button id="btn-tour" title="Slowly circle the city">Tour</button>
-      </div>
-    </div>
-    <div id="hint" class="panel"></div>
-    <div id="credits">
-      Map data ©
-      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors ·
-      Burj Khalifa model by
-      <a href="https://sketchfab.com/khansatsabita" target="_blank" rel="noopener">khansatsabita</a>
-      (<a href="https://sketchfab.com/3d-models/burj-khalifa-7db3c5cdbbbe47e38b69bed21386a296" target="_blank" rel="noopener">source</a>),
-      <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, re-textured
-    </div>
+<div id="intro">
+  <div class="intro-in">
+    <div class="kick">Open map data · Live 3D in your browser</div>
+    <h1 class="big">DOWNTOWN<br><span>DUBAI</span></h1>
+    <p class="lead">Fly around the Burj Khalifa, the Dubai Fountain and the towers of Downtown, built live from open map data, then light up the night with a fountain show and fireworks.</p>
+    <div class="acts"><button class="btn pri" id="enter" disabled>Loading the city…</button></div>
+    <div class="prog"><div class="bar"><i id="pbar"></i></div><div class="lbl" id="plbl">Loading the map…</div></div>
+    <div id="keyerr" class="err hide"></div>
+  </div>
+</div>
 
-    <div id="loader">
-      <div class="logo">Mini Downtown Dubai</div>
-      <div class="bar"><div class="fill"></div></div>
-      <div class="msg">Building the city…</div>
+<div id="hud" class="hide">
+  <div class="brand glass"><b>DOWNTOWN DUBAI</b><small id="coords">25.1972° N · 55.2744° E</small></div>
+  <div class="modes glass">
+    <button data-mode="orbit" class="on">Orbit</button>
+    <button data-mode="fly">Fly</button>
+    <button data-mode="tour">Tour</button>
+  </div>
+  <div class="right">
+    <div class="moods glass">
+      <button data-mood="day" class="on" title="Day">Day</button>
+      <button data-mood="golden" title="Golden hour">Golden</button>
+      <button data-mood="night" title="Night">Night</button>
     </div>
+    <div id="vrslot"></div>
+  </div>
+  <aside id="places" class="glass">
+    <div class="ph">Landmarks</div>
+    <div id="plist"></div>
+  </aside>
+  <div class="shows glass">
+    <button id="sfountain"><span>⛲</span>Fountain show</button>
+    <button id="sfire"><span>✦</span>Fireworks</button>
+    <button id="slights" class="laser"><span>✺</span>Lasers</button>
+  </div>
+  <div id="hint" class="glass">Drag to orbit · right-drag to pan · scroll to zoom</div>
+  <div id="toast" class="glass"></div>
+  <div id="labels"></div>
+  <div id="attr">Map data <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> · Burj Khalifa model by khansatsabita (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)</div>
+  <div id="flybtns"><button class="glass" id="bup">UP</button><button class="glass" id="bdn">DOWN</button></div>
+</div>
+<div id="joy" class="hide"><i></i></div>
 
-    <script type="module" src="./src/main.js"></script>
-  </body>
+<script type="module" src="/src/main.js"></script>
+</body>
 </html>
